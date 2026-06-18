@@ -36,7 +36,7 @@ describe("App", () => {
 
   it("抽出履歴がある時は最新の内容を復元する", () => {
     localStorage.setItem(
-      "brew-slider.history",
+      "brew-memo.history",
       JSON.stringify([
         {
           id: "latest",
@@ -138,7 +138,7 @@ describe("App", () => {
   });
 
   it("壊れた抽出履歴がある時は初期状態で表示する", () => {
-    localStorage.setItem("brew-slider.history", "{");
+    localStorage.setItem("brew-memo.history", "{");
 
     render(<App />);
 
@@ -153,7 +153,7 @@ describe("App", () => {
 
   it("抽出履歴から過去の内容を適用できる", () => {
     localStorage.setItem(
-      "brew-slider.history",
+      "brew-memo.history",
       JSON.stringify([
         {
           id: "latest",
@@ -264,7 +264,7 @@ describe("App", () => {
 
   it("抽出履歴を消去できる", () => {
     localStorage.setItem(
-      "brew-slider.history",
+      "brew-memo.history",
       JSON.stringify([
         {
           id: "latest",
@@ -318,7 +318,7 @@ describe("App", () => {
 
     expect(history.getByText("まだ記録はない。")).toBeTruthy();
     expect(history.queryByText("深煎り / 18 g / 270 g")).toBeNull();
-    expect(localStorage.getItem("brew-slider.history")).toBeNull();
+    expect(localStorage.getItem("brew-memo.history")).toBeNull();
   });
 
   it("抽出結果は悪かったところだけ選ぶ", () => {

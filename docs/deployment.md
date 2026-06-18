@@ -15,7 +15,7 @@ Build output directory: dist
 The repository includes `wrangler.toml` so Cloudflare Pages can read the output directory from source control:
 
 ```toml
-name = "brew-slider"
+name = "brew-memo"
 pages_build_output_dir = "./dist"
 ```
 

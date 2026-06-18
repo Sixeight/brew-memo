@@ -32,7 +32,7 @@ export function HistoryPanel({
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `brew-slider-history-${new Date().toISOString().slice(0, 10)}.json`;
+    anchor.download = `brew-memo-history-${new Date().toISOString().slice(0, 10)}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
     closeMenu();

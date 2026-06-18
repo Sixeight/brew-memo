@@ -1,2 +1,2 @@
-name = "brew-slider"
+name = "brew-memo"
 pages_build_output_dir = "./dist"

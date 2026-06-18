@@ -1,4 +1,4 @@
-# Brew Slider product design
+# Brew Memo product design
 
 ## 目的
 
@@ -133,7 +133,7 @@ type BrewLog = {
 
 - 推奨値とルールは `src/recommendation.ts`
 - 提案の適用は `src/applyRecommendation.ts`
-- 履歴は localStorage（キー: `brew-slider.history`）
+- 履歴は localStorage（キー: `brew-memo.history`）
 - UI はコンポーネント分割（`src/components/`）
 - PWA manifest は `public/manifest.webmanifest`
 

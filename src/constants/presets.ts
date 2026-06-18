@@ -1,6 +1,6 @@
 import type { Recipe, RoastLevel, TasteReport } from "../recommendation";
 
-export const historyStorageKey = "brew-slider.history";
+export const historyStorageKey = "brew-memo.history";
 
 export const roastPresets: Record<RoastLevel, Recipe> = {
   light: {
