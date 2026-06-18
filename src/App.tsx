@@ -4,7 +4,6 @@ import { HistoryPanel } from "./components/HistoryPanel";
 import { RecipePanel } from "./components/RecipePanel";
 import { RecommendationPanel } from "./components/RecommendationPanel";
 import { TastePanel } from "./components/TastePanel";
-import { TracePanel } from "./components/TracePanel";
 import { useBrewHistory } from "./hooks/useBrewHistory";
 import { getRecommendation } from "./recommendation";
 
@@ -60,7 +59,6 @@ export default function App() {
           onImportLogs={importLogs}
         />
 
-        <TracePanel logs={logs} />
       </div>
     </main>
   );

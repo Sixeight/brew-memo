@@ -284,10 +284,6 @@ button {
   display: none;
 }
 
-.trace-panel {
-  grid-column: 1 / -1;
-}
-
 .trace-groups {
   display: grid;
   gap: 18px;
