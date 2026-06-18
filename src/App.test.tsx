@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "./App";
 
@@ -255,6 +255,8 @@ describe("App", () => {
     expect((screen.getByLabelText("湯量") as HTMLInputElement).value).toBe(
       "230",
     );
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+    expect(screen.getByLabelText("湯量").closest(".field-highlighted")).toBeTruthy();
   });
 
   it("抽出履歴を消去できる", () => {
@@ -409,9 +411,11 @@ describe("App", () => {
 
     expect(screen.getByText("1投あたり約70 g")).toBeTruthy();
 
-    fireEvent.change(screen.getByLabelText("本抽出の注湯回数"), {
+    const pourCount = screen.getByLabelText("本抽出の注湯回数");
+    fireEvent.change(pourCount, {
       target: { value: "5" },
     });
+    fireEvent.blur(pourCount);
 
     expect(screen.getByText("1投あたり約42 g")).toBeTruthy();
   });
@@ -441,6 +445,7 @@ describe("App", () => {
     fireEvent.change(totalBrewSeconds, {
       target: { value: "180" },
     });
+    fireEvent.blur(totalBrewSeconds);
 
     expect(screen.getByText("3分00秒")).toBeTruthy();
   });
@@ -463,12 +468,13 @@ describe("App", () => {
     expect(screen.getByText("Fellow Ode")).toBeTruthy();
     expect(screen.getByText("Varia VS3")).toBeTruthy();
 
-    const grindSetting = screen.getByRole("spinbutton", {
-      name: "挽き目番号",
-    }) as HTMLInputElement;
+    const grindSetting = screen.getByLabelText(
+      "挽き目番号",
+    ) as HTMLInputElement;
     fireEvent.change(grindSetting, {
       target: { value: "5" },
     });
+    fireEvent.blur(grindSetting);
 
     expect(grindSetting.value).toBe("5");
     expect(screen.queryByText("目安: V60 4-6 / Kalita 5-7")).toBeNull();
