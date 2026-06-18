@@ -269,6 +269,75 @@ button {
   gap: 8px;
 }
 
+.submenu {
+  position: relative;
+}
+
+.submenu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #746f66;
+  font-size: 1.1rem;
+  line-height: 1;
+  list-style: none;
+  cursor: pointer;
+}
+
+.submenu-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.submenu-trigger:hover,
+.submenu[open] .submenu-trigger {
+  background: #ece7dc;
+  color: #1f1d1a;
+}
+
+.submenu-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  gap: 2px;
+  min-width: 148px;
+  padding: 6px;
+  border: 1px solid #ded8cb;
+  border-radius: 8px;
+  background: #fffdf8;
+  box-shadow: 0 8px 24px rgba(31, 29, 26, 0.08);
+}
+
+.submenu-item {
+  min-height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #514c45;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  padding: 0 10px;
+}
+
+.submenu-item:hover {
+  background: #f3efe6;
+}
+
+.submenu-item-danger {
+  color: #8a3b2f;
+}
+
+.submenu-item-danger:hover {
+  background: #fdf0ed;
+}
+
 .history-date {
   color: #514c45;
   font-size: 0.78rem;

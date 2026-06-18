@@ -1,4 +1,4 @@
-import { useRef, type ChangeEvent } from "react";
+import { useEffect, useRef, type ChangeEvent } from "react";
 
 import type { BrewLog } from "../types";
 import {
@@ -21,6 +21,7 @@ export function HistoryPanel({
   onImportLogs: (logs: BrewLog[]) => void;
 }) {
   const importInputRef = useRef<HTMLInputElement>(null);
+  const menuRef = useRef<HTMLDetailsElement>(null);
 
   function exportHistory() {
     const blob = new Blob([JSON.stringify(logs, null, 2)], {
@@ -32,6 +33,13 @@ export function HistoryPanel({
     anchor.download = `brew-slider-history-${new Date().toISOString().slice(0, 10)}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
+    closeMenu();
+  }
+
+  function closeMenu() {
+    if (menuRef.current) {
+      menuRef.current.open = false;
+    }
   }
 
   async function handleImport(event: ChangeEvent<HTMLInputElement>) {
@@ -55,7 +63,33 @@ export function HistoryPanel({
     }
 
     event.target.value = "";
+    closeMenu();
   }
+
+  function handleClearHistory() {
+    onClearHistory();
+    closeMenu();
+  }
+
+  useEffect(() => {
+    function handlePointerDown(event: PointerEvent) {
+      const menu = menuRef.current;
+
+      if (!menu?.open) {
+        return;
+      }
+
+      if (!menu.contains(event.target as Node)) {
+        menu.open = false;
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, []);
 
   return (
     <section aria-label="抽出履歴" className="panel history-panel">
@@ -64,41 +98,41 @@ export function HistoryPanel({
           <p className="section-kicker">History</p>
           <h2>抽出履歴</h2>
         </div>
-        <div className="history-actions">
-          {logs.length > 0 ? (
-            <>
+        <details ref={menuRef} className="submenu">
+          <summary aria-label="履歴の操作" className="submenu-trigger">
+            ⋯
+          </summary>
+          <div className="submenu-panel" role="menu">
+            {logs.length > 0 ? (
               <button
-                className="secondary-action"
+                className="submenu-item"
+                role="menuitem"
                 type="button"
                 onClick={exportHistory}
               >
                 エクスポート
               </button>
-              <button
-                className="secondary-action"
-                type="button"
-                onClick={() => importInputRef.current?.click()}
-              >
-                インポート
-              </button>
-              <button
-                className="secondary-action"
-                type="button"
-                onClick={onClearHistory}
-              >
-                履歴を消去
-              </button>
-            </>
-          ) : (
+            ) : null}
             <button
-              className="secondary-action"
+              className="submenu-item"
+              role="menuitem"
               type="button"
               onClick={() => importInputRef.current?.click()}
             >
               インポート
             </button>
-          )}
-        </div>
+            {logs.length > 0 ? (
+              <button
+                className="submenu-item submenu-item-danger"
+                role="menuitem"
+                type="button"
+                onClick={handleClearHistory}
+              >
+                履歴を消去
+              </button>
+            ) : null}
+          </div>
+        </details>
       </div>
 
       <input
