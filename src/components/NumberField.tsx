@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 export function NumberField({
   helperText,
   label,
@@ -17,12 +19,31 @@ export function NumberField({
   unit: string;
   value: number;
 }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const displayValue = draft ?? String(value);
+
   function changeBy(delta: number) {
+    setDraft(null);
     onChange(value + delta);
   }
 
+  function commitDraft(raw: string) {
+    if (raw.trim() === "") {
+      setDraft(null);
+      return;
+    }
+
+    const nextValue = Number(raw);
+
+    if (!Number.isNaN(nextValue)) {
+      onChange(nextValue);
+    }
+
+    setDraft(null);
+  }
+
   return (
-    <label className="field">
+    <div className="field">
       <span>{label}</span>
       <div className="number-input">
         <button
@@ -36,16 +57,15 @@ export function NumberField({
         </button>
         <input
           aria-label={label}
-          max={max}
-          min={min}
-          step={step}
-          type="number"
-          value={value}
-          onChange={(event) => {
-            const nextValue = event.currentTarget.valueAsNumber;
-
-            if (!Number.isNaN(nextValue)) {
-              onChange(nextValue);
+          inputMode="numeric"
+          type="text"
+          value={displayValue}
+          onBlur={() => commitDraft(draft ?? String(value))}
+          onChange={(event) => setDraft(event.currentTarget.value)}
+          onFocus={() => setDraft(String(value))}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.currentTarget.blur();
             }
           }}
         />
@@ -63,6 +83,6 @@ export function NumberField({
       <small className="field-help" aria-hidden={!helperText}>
         {helperText || "\u00a0"}
       </small>
-    </label>
+    </div>
   );
 }
