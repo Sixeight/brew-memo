@@ -5,6 +5,7 @@ import {
   type GrinderModel,
   type GrindSize,
   type Recipe,
+  type Recommendation,
 } from "../recommendation";
 import {
   grindExamples,
@@ -33,16 +34,22 @@ const grinderModels: GrinderModel[] = [
 ];
 
 export function RecipePanel({
+  highlightedVariable,
   recipe,
   onApplyRoastPreset,
   onUpdateRecipe,
   onUpdateGrinderModel,
 }: {
+  highlightedVariable: Recommendation["variable"] | null;
   recipe: Recipe;
   onApplyRoastPreset: (roastLevel: Recipe["roastLevel"]) => void;
   onUpdateRecipe: <K extends keyof Recipe>(key: K, value: Recipe[K]) => void;
   onUpdateGrinderModel: (grinderModel: GrinderModel) => void;
 }) {
+  function isHighlighted(variable: Recommendation["variable"]) {
+    return highlightedVariable === variable;
+  }
+
   return (
     <section className="panel recipe-panel" aria-labelledby="recipe-title">
       <div className="section-heading">
@@ -86,6 +93,7 @@ export function RecipePanel({
             </strong>
           </div>
           <NumberField
+            highlighted={isHighlighted("beanDoseGrams")}
             label="豆量"
             max={recipeBounds.beanDoseGrams.max}
             min={recipeBounds.beanDoseGrams.min}
@@ -95,6 +103,7 @@ export function RecipePanel({
             onChange={(value) => onUpdateRecipe("beanDoseGrams", value)}
           />
           <NumberField
+            highlighted={isHighlighted("waterGrams")}
             label="湯量"
             max={recipeBounds.waterGrams.max}
             min={recipeBounds.waterGrams.min}
@@ -104,6 +113,7 @@ export function RecipePanel({
             onChange={(value) => onUpdateRecipe("waterGrams", value)}
           />
           <RangeField
+            highlighted={isHighlighted("waterTemperatureCelsius")}
             label="湯温"
             max={waterTemperatureBounds.max}
             min={waterTemperatureBounds.min}
@@ -134,7 +144,9 @@ export function RecipePanel({
             <small className="field-help" aria-hidden="true">&nbsp;</small>
           </label>
           {recipe.grinderModel === "generic" ? (
-            <label className="field grind-field">
+            <label
+              className={`field grind-field${isHighlighted("grindSize") ? " field-highlighted" : ""}`}
+            >
               <span>挽き目</span>
               <select
                 aria-describedby="grind-example"
@@ -156,6 +168,7 @@ export function RecipePanel({
             </label>
           ) : (
             <NumberField
+              highlighted={isHighlighted("grindSize")}
               label="挽き目番号"
               max={grinderProfiles[recipe.grinderModel].max}
               min={grinderProfiles[recipe.grinderModel].min}
@@ -170,6 +183,7 @@ export function RecipePanel({
         <fieldset className="recipe-group">
           <legend>蒸らし</legend>
           <NumberField
+            highlighted={isHighlighted("bloomWaterGrams")}
             label="蒸らし湯量"
             max={recipeBounds.bloomWaterGrams.max}
             min={recipeBounds.bloomWaterGrams.min}
@@ -179,6 +193,7 @@ export function RecipePanel({
             onChange={(value) => onUpdateRecipe("bloomWaterGrams", value)}
           />
           <NumberField
+            highlighted={isHighlighted("bloomSeconds")}
             label="蒸らし時間"
             max={recipeBounds.bloomSeconds.max}
             min={recipeBounds.bloomSeconds.min}
@@ -193,6 +208,7 @@ export function RecipePanel({
           <legend>本抽出</legend>
           <NumberField
             helperText={formatWaterPerPour(recipe)}
+            highlighted={isHighlighted("pourCount")}
             label="本抽出の注湯回数"
             max={recipeBounds.pourCount.max}
             min={recipeBounds.pourCount.min}
@@ -203,6 +219,7 @@ export function RecipePanel({
           />
           <NumberField
             helperText={formatBrewDuration(recipe.totalBrewSeconds)}
+            highlighted={isHighlighted("totalBrewSeconds")}
             label="総抽出時間"
             max={recipeBounds.totalBrewSeconds.max}
             min={recipeBounds.totalBrewSeconds.min}

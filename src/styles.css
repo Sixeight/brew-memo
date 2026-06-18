@@ -204,6 +204,25 @@ button {
   font-weight: 700;
 }
 
+.field-highlighted > span {
+  color: #2f6f61;
+}
+
+.field-highlighted .number-input input,
+.field-highlighted .number-input .stepper-button,
+.field-highlighted select {
+  border-color: #2f6f61;
+  background: #eef7f1;
+}
+
+.field-highlighted.range-field strong {
+  color: #2f6f61;
+}
+
+.field-highlighted input[type="range"] {
+  accent-color: #1d5c4f;
+}
+
 .number-input {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) 32px auto;
@@ -572,6 +591,12 @@ input[type="range"] {
   padding: 0 12px;
 }
 
+@media (min-width: 560px) {
+  .taste-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 860px) {
   .app-shell {
     width: min(100% - 24px, 680px);
@@ -609,6 +634,10 @@ input[type="range"] {
   .range-field {
     grid-column: auto;
     grid-template-columns: 1fr;
+  }
+
+  .taste-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .recommendation-value {

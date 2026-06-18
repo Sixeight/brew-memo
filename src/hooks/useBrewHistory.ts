@@ -8,7 +8,7 @@ import {
   roastPresets,
 } from "../constants/presets";
 import type { BrewLog } from "../types";
-import type { Recipe, TasteReport } from "../recommendation";
+import type { Recipe, Recommendation, TasteReport } from "../recommendation";
 import { grinderProfiles, type GrinderModel } from "../recommendation";
 
 function readLogs(): BrewLog[] {
@@ -65,8 +65,15 @@ export function useBrewHistory() {
   const [recipe, setRecipe] = useState<Recipe>(initialState.recipe);
   const [taste, setTaste] = useState<TasteReport>(initialState.taste);
   const [logs, setLogs] = useState<BrewLog[]>(initialState.logs);
+  const [highlightedVariable, setHighlightedVariable] =
+    useState<Recommendation["variable"] | null>(null);
+
+  function clearHighlight() {
+    setHighlightedVariable(null);
+  }
 
   function updateRecipe<K extends keyof Recipe>(key: K, value: Recipe[K]) {
+    clearHighlight();
     setRecipe((current) => ({
       ...current,
       [key]: clampRecipeValue(key, value, current),
@@ -77,6 +84,7 @@ export function useBrewHistory() {
     key: K,
     value: TasteReport[K],
   ) {
+    clearHighlight();
     setTaste((current) => {
       if (key === "delicious" && value === true) {
         return { ...initialTaste, delicious: true };
@@ -94,6 +102,7 @@ export function useBrewHistory() {
   }
 
   function applyRoastPreset(roastLevel: Recipe["roastLevel"]) {
+    clearHighlight();
     setRecipe((current) => ({
       ...roastPresets[roastLevel],
       grinderModel: current.grinderModel,
@@ -104,6 +113,7 @@ export function useBrewHistory() {
   }
 
   function updateGrinderModel(grinderModel: GrinderModel) {
+    clearHighlight();
     setRecipe((current) => ({
       ...current,
       grinderModel,
@@ -112,6 +122,7 @@ export function useBrewHistory() {
   }
 
   function recordBrew(recommendation: BrewLog["recommendation"]) {
+    clearHighlight();
     const nextLogs: BrewLog[] = [
       {
         id: crypto.randomUUID(),
@@ -134,6 +145,7 @@ export function useBrewHistory() {
   function applyBrewLog(log: BrewLog) {
     setRecipe(applyRecommendation(log.recipe, log.recommendation));
     setTaste(initialTaste);
+    setHighlightedVariable(log.recommendation?.variable ?? null);
   }
 
   function clearHistory() {
@@ -161,6 +173,7 @@ export function useBrewHistory() {
     recipe,
     taste,
     logs,
+    highlightedVariable,
     updateRecipe,
     updateTaste,
     applyRoastPreset,

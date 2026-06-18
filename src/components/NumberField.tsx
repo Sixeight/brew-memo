@@ -2,6 +2,7 @@ import { useState } from "react";
 
 export function NumberField({
   helperText,
+  highlighted = false,
   label,
   max,
   min,
@@ -11,6 +12,7 @@ export function NumberField({
   value,
 }: {
   helperText?: string;
+  highlighted?: boolean;
   label: string;
   max: number;
   min: number;
@@ -43,7 +45,7 @@ export function NumberField({
   }
 
   return (
-    <div className="field">
+    <div className={highlighted ? "field field-highlighted" : "field"}>
       <span>{label}</span>
       <div className="number-input">
         <button

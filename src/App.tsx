@@ -12,6 +12,7 @@ export default function App() {
     recipe,
     taste,
     logs,
+    highlightedVariable,
     updateRecipe,
     updateTaste,
     applyRoastPreset,
@@ -39,6 +40,7 @@ export default function App() {
       <div className="workspace">
         <div className="brew-flow">
           <RecipePanel
+            highlightedVariable={highlightedVariable}
             recipe={recipe}
             onApplyRoastPreset={applyRoastPreset}
             onUpdateGrinderModel={updateGrinderModel}

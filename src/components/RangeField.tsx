@@ -1,4 +1,5 @@
 export function RangeField({
+  highlighted = false,
   label,
   max,
   min,
@@ -7,6 +8,7 @@ export function RangeField({
   unit,
   value,
 }: {
+  highlighted?: boolean;
   label: string;
   max: number;
   min: number;
@@ -16,7 +18,11 @@ export function RangeField({
   value: number;
 }) {
   return (
-    <label className="field range-field">
+    <label
+      className={
+        highlighted ? "field range-field field-highlighted" : "field range-field"
+      }
+    >
       <span>{label}</span>
       <input
         aria-label={label}
