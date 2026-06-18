@@ -15,7 +15,6 @@ export function TastePanel({
     <section className="panel taste-panel" aria-labelledby="taste-title">
       <div className="section-heading">
         <div>
-          <p className="section-kicker">Taste</p>
           <h2 id="taste-title">抽出結果</h2>
         </div>
       </div>

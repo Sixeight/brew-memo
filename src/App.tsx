@@ -37,8 +37,8 @@ export default function App() {
     <main className="app-shell">
       <header className="app-header">
         <div>
-          <p className="eyebrow">Hand drip calibration</p>
           <h1>Brew Slider</h1>
+          <p className="app-subtitle">抽出条件を記録して、次の一杯を調整する</p>
         </div>
       </header>
 
@@ -67,7 +67,6 @@ export default function App() {
           onClearHistory={clearHistory}
           onImportLogs={importLogs}
         />
-
       </div>
     </main>
   );

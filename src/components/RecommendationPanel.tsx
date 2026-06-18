@@ -1,8 +1,5 @@
 import type { Recommendation, TasteReport } from "../recommendation";
-import {
-  formatValue,
-  makeRecommendationTitle,
-} from "../utils/format";
+import { formatValue, makeRecommendationTitle } from "../utils/format";
 import { hasTasteInput } from "../utils/taste";
 
 export function RecommendationPanel({
@@ -33,7 +30,6 @@ export function RecommendationPanel({
     >
       <div className="section-heading">
         <div>
-          <p className="section-kicker">Next brew</p>
           <h2 id="next-title">{title}</h2>
         </div>
         <button

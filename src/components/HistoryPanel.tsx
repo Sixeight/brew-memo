@@ -95,7 +95,6 @@ export function HistoryPanel({
     <section aria-label="抽出履歴" className="panel history-panel">
       <div className="section-heading">
         <div>
-          <p className="section-kicker">History</p>
           <h2>抽出履歴</h2>
         </div>
         <details ref={menuRef} className="submenu">

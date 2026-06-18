@@ -7,19 +7,9 @@ import {
   type Recipe,
   type Recommendation,
 } from "../recommendation";
-import {
-  grindExamples,
-  grindLabels,
-  roastLabels,
-} from "../constants/labels";
-import {
-  grindSizes,
-  roastLevels,
-} from "../constants/presets";
-import {
-  formatBrewDuration,
-  formatWaterPerPour,
-} from "../utils/format";
+import { grindExamples, grindLabels, roastLabels } from "../constants/labels";
+import { grindSizes, roastLevels } from "../constants/presets";
+import { formatBrewDuration, formatWaterPerPour } from "../utils/format";
 import { NumberField } from "./NumberField";
 import { RangeField } from "./RangeField";
 
@@ -54,7 +44,6 @@ export function RecipePanel({
     <section className="panel recipe-panel" aria-labelledby="recipe-title">
       <div className="section-heading">
         <div>
-          <p className="section-kicker">Recipe</p>
           <h2 id="recipe-title">現在の設定</h2>
         </div>
         <div className="segmented" aria-label="焙煎度プリセット">
@@ -80,7 +69,9 @@ export function RecipePanel({
           value={recipe.beanNote}
           onChange={(event) => onUpdateRecipe("beanNote", event.target.value)}
         />
-        <small className="field-help" aria-hidden="true">&nbsp;</small>
+        <small className="field-help" aria-hidden="true">
+          &nbsp;
+        </small>
       </label>
 
       <div className="recipe-groups">
@@ -120,7 +111,9 @@ export function RecipePanel({
             step={1}
             unit="C"
             value={recipe.waterTemperatureCelsius}
-            onChange={(value) => onUpdateRecipe("waterTemperatureCelsius", value)}
+            onChange={(value) =>
+              onUpdateRecipe("waterTemperatureCelsius", value)
+            }
           />
         </fieldset>
 
@@ -141,7 +134,9 @@ export function RecipePanel({
                 </option>
               ))}
             </select>
-            <small className="field-help" aria-hidden="true">&nbsp;</small>
+            <small className="field-help" aria-hidden="true">
+              &nbsp;
+            </small>
           </label>
           {recipe.grinderModel === "generic" ? (
             <label

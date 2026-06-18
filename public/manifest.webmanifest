@@ -4,8 +4,8 @@
   "description": "ハンドドリップの抽出調整を記録・提案",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f5ef",
-  "theme_color": "#2f6f61",
+  "background_color": "#f3e7d2",
+  "theme_color": "#6f4326",
   "lang": "ja",
   "icons": []
 }
