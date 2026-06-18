@@ -268,12 +268,6 @@ button {
   padding: 0 12px;
 }
 
-.unchanged-variables {
-  margin: 12px 0 0;
-  color: #cbc2b3;
-  font-size: 0.9rem;
-}
-
 .history-actions {
   display: flex;
   flex-wrap: wrap;
@@ -402,6 +396,15 @@ input[type="range"] {
 }
 
 .taste-field:has(input:checked) {
+  border-color: #2f6f61;
+  background: #eef7f1;
+}
+
+.taste-grid-positive {
+  grid-template-columns: 1fr;
+}
+
+.taste-grid-positive .taste-field:has(input:checked) {
   border-color: #2f6f61;
   background: #eef7f1;
 }
