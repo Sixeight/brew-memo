@@ -134,7 +134,7 @@ describe("App", () => {
     expect((screen.getByLabelText("湯温") as HTMLInputElement).value).toBe(
       "87",
     );
-    expect(screen.getByText("次回は変更不要")).toBeTruthy();
+    expect(screen.getByText("抽出結果を入力してください")).toBeTruthy();
   });
 
   it("壊れた抽出履歴がある時は初期状態で表示する", () => {
@@ -308,7 +308,8 @@ describe("App", () => {
     render(<App />);
 
     const history = within(screen.getByLabelText("抽出履歴"));
-    fireEvent.click(history.getByRole("button", { name: "履歴を消去" }));
+    fireEvent.click(history.getByLabelText("履歴の操作"));
+    fireEvent.click(history.getByRole("menuitem", { name: "履歴を消去" }));
 
     expect(history.getByText("まだ記録はない。")).toBeTruthy();
     expect(history.queryByText("深煎り / 18 g / 270 g")).toBeNull();
@@ -321,21 +322,42 @@ describe("App", () => {
     expect(screen.queryByLabelText("苦味")).toBeNull();
     expect(screen.getByLabelText("苦い")).toBeTruthy();
     expect(screen.getByLabelText("酸っぱい")).toBeTruthy();
+    expect(screen.getByLabelText("美味しい")).toBeTruthy();
+    expect(screen.getByText("抽出結果を入力してください")).toBeTruthy();
     expect(
-      screen.getByText(
-        "問題がなければこの設定でOK。記録すると次回も同じ設定が使われます。",
-      ),
+      screen.getByText("味や抽出の評価を選ぶと、次回の調整案が表示されます。"),
     ).toBeTruthy();
     expect(
-      screen.getByRole("button", {
+      (screen.getByRole("button", {
         name: "記録して次回設定を適用",
-      }),
-    ).toBeTruthy();
+      }) as HTMLButtonElement).disabled,
+    ).toBe(true);
 
     fireEvent.click(screen.getByLabelText("酸っぱい"));
     fireEvent.click(screen.getByLabelText("甘さが足りない"));
 
     expect(screen.getByText("次回は挽き目だけを細かくする")).toBeTruthy();
+    expect(
+      (screen.getByRole("button", {
+        name: "記録して次回設定を適用",
+      }) as HTMLButtonElement).disabled,
+    ).toBe(false);
+  });
+
+  it("美味しいを選ぶと調整不要として記録できる", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByLabelText("美味しい"));
+
+    expect(screen.getByText("次回は変更不要")).toBeTruthy();
+    expect(
+      screen.getByText("美味しかった。この設定を記録して次回も使えます。"),
+    ).toBeTruthy();
+    expect(
+      (screen.getByRole("button", {
+        name: "記録して次回設定を適用",
+      }) as HTMLButtonElement).disabled,
+    ).toBe(false);
   });
 
   it("抽出プロセスの悪かったところも選べる", () => {
