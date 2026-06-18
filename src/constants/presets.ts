@@ -60,6 +60,7 @@ export const initialTaste: TasteReport = {
   fastDrawdown: false,
   slowDrawdown: false,
   muddy: false,
+  delicious: false,
 };
 
 export const roastLevels: RoastLevel[] = ["light", "medium", "dark"];

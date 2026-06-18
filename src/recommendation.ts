@@ -42,6 +42,7 @@ export type TasteReport = {
   fastDrawdown: boolean;
   slowDrawdown: boolean;
   muddy: boolean;
+  delicious: boolean;
 };
 
 export type Recommendation = {

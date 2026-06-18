@@ -56,6 +56,7 @@ export const tasteLabels: Record<keyof TasteReport, string> = {
   fastDrawdown: "落ちるのが速い",
   slowDrawdown: "落ちるのが遅い",
   muddy: "雑味がある",
+  delicious: "美味しい",
 };
 
 export const trackedVariables: Recommendation["variable"][] = [

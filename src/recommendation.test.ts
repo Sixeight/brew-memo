@@ -34,6 +34,7 @@ const balancedTaste: TasteReport = {
   fastDrawdown: false,
   slowDrawdown: false,
   muddy: false,
+  delicious: false,
 };
 
 describe("getRecommendation", () => {
