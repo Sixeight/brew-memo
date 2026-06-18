@@ -163,7 +163,7 @@ export function getRecommendation(
     return makeGrindRecommendation(
       recipe,
       "coarser",
-      "渋みが強いため、挽き目を粗くして過抽出を抑える。",
+      "渋みは後半の取りすぎが原因になりやすい。挽き目を粗くして過抽出を抑える。",
     );
   }
 
@@ -176,7 +176,20 @@ export function getRecommendation(
       min: recipeBounds.waterGrams.min,
       max: recipeBounds.waterGrams.max,
       unit: "g",
-      reason: "重く苦いため、湯量を増やして濃度を少し下げる。",
+      reason: "苦くて重いため、湯量を増やして全体の濃度を下げる。",
+    });
+  }
+
+  if (taste.tooHeavy) {
+    return makeNumberRecommendation({
+      variable: "waterGrams",
+      direction: "increase",
+      currentValue: recipe.waterGrams,
+      desiredValue: recipe.waterGrams + 10,
+      min: recipeBounds.waterGrams.min,
+      max: recipeBounds.waterGrams.max,
+      unit: "g",
+      reason: "重さが強いため、湯量を増やしてバランスを整える。",
     });
   }
 
@@ -189,8 +202,16 @@ export function getRecommendation(
       min: waterTemperatureBounds.min,
       max: waterTemperatureBounds.max,
       unit: "C",
-      reason: "深煎りで苦味が強いため、湯温を下げて抽出を少し弱める。",
+      reason: "深煎りで苦味が出やすいため、湯温を下げて抽出を弱める。",
     });
+  }
+
+  if (taste.tooBitter && recipe.roastLevel === "light") {
+    return makeGrindRecommendation(
+      recipe,
+      "coarser",
+      "浅煎りで苦味が出るときは取りすぎのサイン。挽き目を粗くして過抽出を抑える。",
+    );
   }
 
   if (taste.tooBitter) {
@@ -202,7 +223,7 @@ export function getRecommendation(
       min: recipeBounds.totalBrewSeconds.min,
       max: recipeBounds.totalBrewSeconds.max,
       unit: "秒",
-      reason: "苦味が強いため、総抽出時間を短くして抽出後半の苦味を抑える。",
+      reason: "後半の過抽出で苦味が出やすい。総抽出時間を短くして後半を抑える。",
     });
   }
 
@@ -210,7 +231,15 @@ export function getRecommendation(
     return makeGrindRecommendation(
       recipe,
       "finer",
-      "酸味が強く甘さが弱いため、挽き目を細かくして抽出を進める。",
+      "酸味が強く甘さが足りないため、挽き目を細かくして抽出を進める。",
+    );
+  }
+
+  if (taste.tooSour) {
+    return makeGrindRecommendation(
+      recipe,
+      "finer",
+      "酸味が強いのは抽出不足のサイン。挽き目を細かくして抽出を進める。",
     );
   }
 
@@ -218,7 +247,7 @@ export function getRecommendation(
     return makeGrindRecommendation(
       recipe,
       "finer",
-      "落ちるのが速いため、挽き目を細かくして接触時間を増やす。",
+      "落ちるのが速いと接触時間が足りない。挽き目を細かくして抽出を進める。",
     );
   }
 
@@ -226,7 +255,7 @@ export function getRecommendation(
     return makeGrindRecommendation(
       recipe,
       "coarser",
-      "落ちるのが遅いため、挽き目を粗くして詰まりを抑える。",
+      "落ちるのが遅いと詰まりやすい。挽き目を粗くして流れを整える。",
     );
   }
 
@@ -234,7 +263,7 @@ export function getRecommendation(
     return makeWaterTemperatureIncreaseRecommendation(
       recipe,
       2,
-      "味が平坦なため、湯温を少し上げて抽出を強める。",
+      "味が平坦なときは抽出が足りないことが多い。湯温を上げて抽出を強める。",
     );
   }
 
@@ -242,7 +271,7 @@ export function getRecommendation(
     return makeWaterTemperatureIncreaseRecommendation(
       recipe,
       2,
-      "飲み口がぬるいため、湯温を上げて温度低下の余白を作る。",
+      "飲み口がぬるいため、湯温を上げて抽出と温度の余白を確保する。",
     );
   }
 
@@ -255,7 +284,7 @@ export function getRecommendation(
       min: recipeBounds.waterGrams.min,
       max: recipeBounds.waterGrams.max,
       unit: "g",
-      reason: "薄く感じるため、湯量を減らして抽出比率を濃くする。",
+      reason: "薄く感じるため、湯量を減らして抽出比率を上げる。",
     });
   }
 
@@ -268,7 +297,7 @@ export function getRecommendation(
       min: recipeBounds.pourCount.min,
       max: recipeBounds.pourCount.max,
       unit: "回",
-      reason: "雑味があるため、注湯回数を減らして攪拌を少し抑える。",
+      reason: "雑味は攪拌の取りすぎが原因になりやすい。注湯回数を減らして流れを穏やかにする。",
     });
   }
 
@@ -281,7 +310,7 @@ export function getRecommendation(
       min: recipeBounds.bloomWaterGrams.min,
       max: recipeBounds.bloomWaterGrams.max,
       unit: "g",
-      reason: "香りが弱いため、蒸らし湯量を少し増やして粉全体を湿らせる。",
+      reason: "香りが弱いため、蒸らし湯量を増やして粉全体を湿らせる。",
     });
   }
 
@@ -294,7 +323,7 @@ export function getRecommendation(
       min: recipeBounds.totalBrewSeconds.min,
       max: recipeBounds.totalBrewSeconds.max,
       unit: "秒",
-      reason: "甘さが弱いため、総抽出時間を伸ばして抽出を少し進める。",
+      reason: "甘さが足りないため、総抽出時間を伸ばして後半の抽出を進める。",
     });
   }
 

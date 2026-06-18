@@ -100,6 +100,78 @@ describe("getRecommendation", () => {
     });
   });
 
+  it("酸味だけが強い時も挽き目を細かくする", () => {
+    const recommendation = getRecommendation(mediumRecipe, {
+      ...balancedTaste,
+      tooSour: true,
+    });
+
+    expect(recommendation).toMatchObject({
+      variable: "grindSize",
+      direction: "finer",
+      nextValue: "mediumFine",
+    });
+  });
+
+  it("重いだけの時は湯量を増やす", () => {
+    const recommendation = getRecommendation(mediumRecipe, {
+      ...balancedTaste,
+      tooHeavy: true,
+    });
+
+    expect(recommendation).toMatchObject({
+      variable: "waterGrams",
+      direction: "increase",
+      nextValue: 250,
+    });
+  });
+
+  it("浅煎りで苦味が強い時は総抽出時間ではなく挽き目を粗くする", () => {
+    const recommendation = getRecommendation(
+      {
+        ...mediumRecipe,
+        roastLevel: "light",
+      },
+      {
+        ...balancedTaste,
+        tooBitter: true,
+      },
+    );
+
+    expect(recommendation).toMatchObject({
+      variable: "grindSize",
+      direction: "coarser",
+      nextValue: "mediumCoarse",
+    });
+  });
+
+  it("中煎りで苦味が強い時は総抽出時間を短くする", () => {
+    const recommendation = getRecommendation(mediumRecipe, {
+      ...balancedTaste,
+      tooBitter: true,
+    });
+
+    expect(recommendation).toMatchObject({
+      variable: "totalBrewSeconds",
+      direction: "decrease",
+      nextValue: 150,
+    });
+  });
+
+  it("重い評価は薄い評価より優先する", () => {
+    const recommendation = getRecommendation(mediumRecipe, {
+      ...balancedTaste,
+      tooHeavy: true,
+      tooWeak: true,
+    });
+
+    expect(recommendation).toMatchObject({
+      variable: "waterGrams",
+      direction: "increase",
+      nextValue: 250,
+    });
+  });
+
   it("酸味が強く甘さが弱い時は挽き目を細かくする", () => {
     const recommendation = getRecommendation(mediumRecipe, {
       ...balancedTaste,

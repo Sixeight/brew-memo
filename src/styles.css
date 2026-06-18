@@ -569,6 +569,14 @@ input[type="range"] {
   font-weight: 900;
 }
 
+.recommendation-context {
+  max-width: 64ch;
+  margin: 0 0 10px;
+  color: rgba(251, 243, 228, 0.82);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 .reason {
   max-width: 64ch;
   margin: 0;

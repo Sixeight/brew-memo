@@ -1,6 +1,7 @@
 import type { Recommendation, TasteReport } from "../recommendation";
+import { tasteLabels } from "../constants/labels";
 import { formatValue, makeRecommendationTitle } from "../utils/format";
-import { hasTasteInput } from "../utils/taste";
+import { getSelectedTasteIssues, hasTasteInput } from "../utils/taste";
 
 export function RecommendationPanel({
   recommendation,
@@ -12,6 +13,8 @@ export function RecommendationPanel({
   onRecord: () => void;
 }) {
   const tasteEntered = hasTasteInput(taste);
+  const selectedIssues = getSelectedTasteIssues(taste);
+  const selectedIssueLabels = selectedIssues.map((key) => tasteLabels[key]);
   const currentRecommendationValue = recommendation
     ? formatValue(recommendation.variable, recommendation.currentValue)
     : null;
@@ -48,6 +51,14 @@ export function RecommendationPanel({
         </p>
       ) : recommendation ? (
         <>
+          {selectedIssueLabels.length > 0 ? (
+            <p className="recommendation-context">
+              評価: {selectedIssueLabels.join("、")}
+              {selectedIssueLabels.length > 1
+                ? "。今回は1項目だけ変えます。"
+                : null}
+            </p>
+          ) : null}
           <div
             aria-label={`${currentRecommendationValue} -> ${nextRecommendationValue}`}
             className="recommendation-value"
