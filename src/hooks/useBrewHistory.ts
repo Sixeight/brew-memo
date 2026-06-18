@@ -77,10 +77,20 @@ export function useBrewHistory() {
     key: K,
     value: TasteReport[K],
   ) {
-    setTaste((current) => ({
-      ...current,
-      [key]: value,
-    }));
+    setTaste((current) => {
+      if (key === "delicious" && value === true) {
+        return { ...initialTaste, delicious: true };
+      }
+
+      if (key !== "delicious" && value === true) {
+        return { ...current, [key]: true, delicious: false };
+      }
+
+      return {
+        ...current,
+        [key]: value,
+      };
+    });
   }
 
   function applyRoastPreset(roastLevel: Recipe["roastLevel"]) {
