@@ -148,7 +148,7 @@ export function HistoryPanel({
 
       {logs.length === 0 ? (
         <p className="empty-history">
-          <EmojiText emoji="📭">まだ記録はない。</EmojiText>
+          まだ記録はありません
         </p>
       ) : (
         <ol className="history-list">

@@ -148,7 +148,7 @@ describe("App", () => {
     expect((screen.getByLabelText("湯量") as HTMLInputElement).value).toBe(
       "240",
     );
-    expect(screen.getByText("まだ記録はない。")).toBeTruthy();
+    expect(screen.getByText("まだ記録はありません")).toBeTruthy();
   });
 
   it("抽出履歴から過去の内容を適用できる", () => {
@@ -316,7 +316,7 @@ describe("App", () => {
     fireEvent.click(history.getByLabelText("履歴の操作"));
     fireEvent.click(history.getByRole("menuitem", { name: "履歴を消去" }));
 
-    expect(history.getByText("まだ記録はない。")).toBeTruthy();
+    expect(history.getByText("まだ記録はありません")).toBeTruthy();
     expect(history.queryByText("深煎り / 18 g / 270 g")).toBeNull();
     expect(localStorage.getItem("brew-memo.history")).toBeNull();
   });
