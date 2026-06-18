@@ -1,0 +1,11 @@
+{
+  "name": "brew-slider",
+  "short_name": "Brew Slider",
+  "description": "ハンドドリップの抽出調整を記録・提案",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#2f6f61",
+  "lang": "ja",
+  "icons": []
+}
