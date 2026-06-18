@@ -38,7 +38,7 @@ export default function App() {
       <header className="app-header">
         <div>
           <h1>Brew Slider</h1>
-          <p className="app-subtitle">抽出条件を記録して、次の一杯を調整する</p>
+          <p className="app-subtitle">一杯ずつ、一つだけ変える。</p>
         </div>
       </header>
 
