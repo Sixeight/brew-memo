@@ -22,6 +22,17 @@ export function TastePanel({
 
       <div className="taste-groups">
         <fieldset className="taste-group">
+          <legend>結果</legend>
+          <div className="taste-grid taste-grid-positive">
+            <TasteField
+              label="美味しい"
+              checked={taste.delicious}
+              onChange={(value) => onUpdateTaste("delicious", value)}
+            />
+          </div>
+        </fieldset>
+
+        <fieldset className="taste-group">
           <legend>味</legend>
           <div className="taste-grid">
             <TasteField
