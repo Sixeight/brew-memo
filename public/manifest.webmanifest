@@ -1,6 +1,6 @@
 {
-  "name": "抽出メモ",
-  "short_name": "抽出メモ",
+  "name": "珈琲抽出メモ",
+  "short_name": "珈琲抽出メモ",
   "description": "ハンドドリップの抽出調整を記録・提案",
   "start_url": "/",
   "display": "standalone",
