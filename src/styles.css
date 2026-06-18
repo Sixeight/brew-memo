@@ -367,60 +367,6 @@ button {
   display: none;
 }
 
-.trace-groups {
-  display: grid;
-  gap: 18px;
-}
-
-.trace-group h3 {
-  margin: 0 0 10px;
-  font-size: 1rem;
-}
-
-.trace-list {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.trace-list li {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 10px;
-  align-items: start;
-  padding: 10px 0;
-  border-top: 1px solid #e7e1d5;
-}
-
-.trace-list li:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.trace-step {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  background: #ece7dc;
-  color: #514c45;
-  font-size: 0.82rem;
-  font-weight: 800;
-}
-
-.trace-list li > div {
-  display: grid;
-  gap: 4px;
-}
-
-.trace-list span {
-  color: #746f66;
-}
-
 .field-help,
 .grind-field small {
   display: block;
