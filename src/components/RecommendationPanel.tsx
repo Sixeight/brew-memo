@@ -38,7 +38,7 @@ export function RecommendationPanel({
           type="button"
           onClick={onRecord}
         >
-          記録して次回設定を適用
+          記録して次へ
         </button>
       </div>
 

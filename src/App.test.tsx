@@ -22,7 +22,7 @@ describe("App", () => {
     ).toBeTruthy();
     expect(screen.getByText("次回は湯温だけを下げる")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "記録して次回設定を適用" }));
+    fireEvent.click(screen.getByRole("button", { name: "記録して次へ" }));
 
     const history = within(screen.getByLabelText("抽出履歴"));
     expect(history.getByText("深煎り / 15 g / 225 g")).toBeTruthy();
@@ -334,7 +334,7 @@ describe("App", () => {
     ).toBeTruthy();
     expect(
       (screen.getByRole("button", {
-        name: "記録して次回設定を適用",
+        name: "記録して次へ",
       }) as HTMLButtonElement).disabled,
     ).toBe(true);
 
@@ -344,7 +344,7 @@ describe("App", () => {
     expect(screen.getByText("次回は挽き目だけを細かくする")).toBeTruthy();
     expect(
       (screen.getByRole("button", {
-        name: "記録して次回設定を適用",
+        name: "記録して次へ",
       }) as HTMLButtonElement).disabled,
     ).toBe(false);
   });
@@ -360,7 +360,7 @@ describe("App", () => {
     ).toBeTruthy();
     expect(
       (screen.getByRole("button", {
-        name: "記録して次回設定を適用",
+        name: "記録して次へ",
       }) as HTMLButtonElement).disabled,
     ).toBe(false);
   });
