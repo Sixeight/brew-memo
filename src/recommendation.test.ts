@@ -18,6 +18,7 @@ const mediumRecipe: Recipe = {
   totalBrewSeconds: 165,
   pourCount: 3,
   roastLevel: "medium",
+  beanNote: "",
 };
 
 const balancedTaste: TasteReport = {
@@ -212,25 +213,39 @@ describe("getRecommendation", () => {
     expect(recommendation).toBeNull();
   });
 
-  it("甘さだけが足りない時は蒸らし時間を伸ばす", () => {
+  it("重く苦い時は湯量を増やす", () => {
+    const recommendation = getRecommendation(mediumRecipe, {
+      ...balancedTaste,
+      tooBitter: true,
+      tooHeavy: true,
+    });
+
+    expect(recommendation).toMatchObject({
+      variable: "waterGrams",
+      direction: "increase",
+      nextValue: 250,
+    });
+  });
+
+  it("甘さだけが足りない時は総抽出時間を伸ばす", () => {
     const recommendation = getRecommendation(mediumRecipe, {
       ...balancedTaste,
       notSweet: true,
     });
 
     expect(recommendation).toMatchObject({
-      variable: "bloomSeconds",
+      variable: "totalBrewSeconds",
       direction: "increase",
-      nextValue: 45,
+      nextValue: 180,
       amountLabel: "15秒",
     });
   });
 
-  it("蒸らし時間を45秒より上には伸ばさない", () => {
+  it("総抽出時間を210秒より上には伸ばさない", () => {
     const recommendation = getRecommendation(
       {
         ...mediumRecipe,
-        bloomSeconds: 45,
+        totalBrewSeconds: 210,
       },
       {
         ...balancedTaste,

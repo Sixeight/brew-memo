@@ -26,6 +26,7 @@ export type Recipe = {
   totalBrewSeconds: number;
   pourCount: number;
   roastLevel: RoastLevel;
+  beanNote: string;
 };
 
 export type TasteReport = {
@@ -165,6 +166,19 @@ export function getRecommendation(
     );
   }
 
+  if (taste.tooBitter && taste.tooHeavy) {
+    return makeNumberRecommendation({
+      variable: "waterGrams",
+      direction: "increase",
+      currentValue: recipe.waterGrams,
+      desiredValue: recipe.waterGrams + 10,
+      min: recipeBounds.waterGrams.min,
+      max: recipeBounds.waterGrams.max,
+      unit: "g",
+      reason: "重く苦いため、湯量を増やして濃度を少し下げる。",
+    });
+  }
+
   if (taste.tooBitter && recipe.roastLevel === "dark") {
     return makeNumberRecommendation({
       variable: "waterTemperatureCelsius",
@@ -244,19 +258,6 @@ export function getRecommendation(
     });
   }
 
-  if (taste.tooHeavy) {
-    return makeNumberRecommendation({
-      variable: "waterGrams",
-      direction: "increase",
-      currentValue: recipe.waterGrams,
-      desiredValue: recipe.waterGrams + 10,
-      min: recipeBounds.waterGrams.min,
-      max: recipeBounds.waterGrams.max,
-      unit: "g",
-      reason: "重く苦いため、湯量を増やして濃度を少し下げる。",
-    });
-  }
-
   if (taste.muddy) {
     return makeNumberRecommendation({
       variable: "pourCount",
@@ -285,14 +286,14 @@ export function getRecommendation(
 
   if (taste.notSweet) {
     return makeNumberRecommendation({
-      variable: "bloomSeconds",
+      variable: "totalBrewSeconds",
       direction: "increase",
-      currentValue: recipe.bloomSeconds,
-      desiredValue: recipe.bloomSeconds + 15,
-      min: recipeBounds.bloomSeconds.min,
-      max: recipeBounds.bloomSeconds.max,
+      currentValue: recipe.totalBrewSeconds,
+      desiredValue: recipe.totalBrewSeconds + 15,
+      min: recipeBounds.totalBrewSeconds.min,
+      max: recipeBounds.totalBrewSeconds.max,
       unit: "秒",
-      reason: "甘さが弱いため、蒸らし時間を伸ばして抽出前半を安定させる。",
+      reason: "甘さが弱いため、総抽出時間を伸ばして抽出を少し進める。",
     });
   }
 
