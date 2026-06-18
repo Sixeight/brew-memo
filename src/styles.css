@@ -99,6 +99,11 @@ button {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+}
+
+.history-panel {
+  min-width: 0;
 }
 
 .panel {
@@ -650,6 +655,19 @@ input[type="range"] {
 @media (min-width: 560px) {
   .taste-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 861px) {
+  .app-shell {
+    width: min(1080px, calc(100vw - 32px));
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
+    align-items: start;
+    gap: 24px;
   }
 }
 
