@@ -242,6 +242,9 @@ describe("App", () => {
 
     render(<App />);
 
+    const scrollTo = vi.fn();
+    window.scrollTo = scrollTo;
+
     const history = within(screen.getByLabelText("抽出履歴"));
     fireEvent.click(
       history.getByRole("button", {
