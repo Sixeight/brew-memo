@@ -8,8 +8,10 @@ import {
   type Recommendation,
 } from "../recommendation";
 import { grindExamples, grindLabels, roastLabels } from "../constants/labels";
+import { sectionEmojis } from "../constants/emojis";
 import { grindSizes, roastLevels } from "../constants/presets";
 import { formatBrewDuration, formatWaterPerPour } from "../utils/format";
+import { EmojiText } from "./EmojiText";
 import { NumberField } from "./NumberField";
 import { RangeField } from "./RangeField";
 
@@ -44,7 +46,9 @@ export function RecipePanel({
     <section className="panel recipe-panel" aria-labelledby="recipe-title">
       <div className="section-heading">
         <div>
-          <h2 id="recipe-title">現在の設定</h2>
+          <h2 id="recipe-title">
+            <EmojiText emoji={sectionEmojis.recipe}>現在の設定</EmojiText>
+          </h2>
         </div>
         <div className="segmented" aria-label="焙煎度プリセット">
           {roastLevels.map((roastLevel) => (

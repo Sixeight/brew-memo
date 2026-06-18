@@ -1,7 +1,9 @@
 import type { Recommendation, TasteReport } from "../recommendation";
 import { tasteLabels } from "../constants/labels";
+import { sectionEmojis } from "../constants/emojis";
 import { formatValue, makeRecommendationTitle } from "../utils/format";
 import { getSelectedTasteIssues, hasTasteInput } from "../utils/taste";
+import { EmojiText } from "./EmojiText";
 
 export function RecommendationPanel({
   recommendation,
@@ -33,7 +35,9 @@ export function RecommendationPanel({
     >
       <div className="section-heading">
         <div>
-          <h2 id="next-title">{title}</h2>
+          <h2 id="next-title">
+            <EmojiText emoji={sectionEmojis.recommendation}>{title}</EmojiText>
+          </h2>
         </div>
         <button
           className="primary-action"
@@ -41,7 +45,7 @@ export function RecommendationPanel({
           type="button"
           onClick={onRecord}
         >
-          記録して次へ
+          <EmojiText emoji="📝">記録して次へ</EmojiText>
         </button>
       </div>
 
@@ -72,9 +76,16 @@ export function RecommendationPanel({
         </>
       ) : (
         <p className="empty-recommendation">
-          {taste.delicious
-            ? "美味しかった。この設定を記録して次回も使えます。"
-            : "問題がなければこの設定でOK。記録すると次回も同じ設定が使われます。"}
+          {taste.delicious ? (
+            <>
+              <span aria-hidden="true" className="emoji">
+                😋
+              </span>
+              美味しかった。この設定を記録して次回も使えます。
+            </>
+          ) : (
+            "問題がなければこの設定でOK。記録すると次回も同じ設定が使われます。"
+          )}
         </p>
       )}
     </section>

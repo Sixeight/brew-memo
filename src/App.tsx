@@ -1,11 +1,13 @@
 import { useMemo } from "react";
 
 import { HistoryPanel } from "./components/HistoryPanel";
+import { EmojiText } from "./components/EmojiText";
 import { RecipePanel } from "./components/RecipePanel";
 import { RecommendationPanel } from "./components/RecommendationPanel";
 import { TastePanel } from "./components/TastePanel";
 import { useBrewHistory } from "./hooks/useBrewHistory";
 import { getRecommendation } from "./recommendation";
+import { sectionEmojis } from "./constants/emojis";
 
 export default function App() {
   const {
@@ -37,7 +39,9 @@ export default function App() {
     <main className="app-shell">
       <header className="app-header">
         <div>
-          <h1>珈琲抽出メモ</h1>
+          <h1>
+            <EmojiText emoji={sectionEmojis.app}>珈琲抽出メモ</EmojiText>
+          </h1>
           <p className="app-subtitle">一杯ずつ、一つだけ変える。</p>
         </div>
       </header>

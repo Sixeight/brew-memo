@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ChangeEvent } from "react";
 
 import type { BrewLog } from "../types";
+import { sectionEmojis } from "../constants/emojis";
 import {
   formatHistoryRecipe,
   formatHistoryTaste,
@@ -8,6 +9,7 @@ import {
   formatRecommendationAction,
 } from "../utils/format";
 import { formatLogDiff } from "../utils/historyDiff";
+import { EmojiText } from "./EmojiText";
 
 export function HistoryPanel({
   logs,
@@ -95,7 +97,9 @@ export function HistoryPanel({
     <section aria-label="抽出履歴" className="panel history-panel">
       <div className="section-heading">
         <div>
-          <h2>抽出履歴</h2>
+          <h2>
+            <EmojiText emoji={sectionEmojis.history}>抽出履歴</EmojiText>
+          </h2>
         </div>
         <details ref={menuRef} className="submenu">
           <summary aria-label="履歴の操作" className="submenu-trigger">
@@ -143,7 +147,9 @@ export function HistoryPanel({
       />
 
       {logs.length === 0 ? (
-        <p className="empty-history">まだ記録はない。</p>
+        <p className="empty-history">
+          <EmojiText emoji="📭">まだ記録はない。</EmojiText>
+        </p>
       ) : (
         <ol className="history-list">
           {logs.map((log, index) => (

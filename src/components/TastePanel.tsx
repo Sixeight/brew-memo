@@ -1,4 +1,6 @@
 import type { TasteReport } from "../recommendation";
+import { sectionEmojis } from "../constants/emojis";
+import { EmojiText } from "./EmojiText";
 import { TasteField } from "./TasteField";
 
 export function TastePanel({
@@ -15,7 +17,9 @@ export function TastePanel({
     <section className="panel taste-panel" aria-labelledby="taste-title">
       <div className="section-heading">
         <div>
-          <h2 id="taste-title">抽出結果</h2>
+          <h2 id="taste-title">
+            <EmojiText emoji={sectionEmojis.taste}>抽出結果</EmojiText>
+          </h2>
         </div>
       </div>
 
