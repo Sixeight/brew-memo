@@ -37,7 +37,7 @@ export default function App() {
     <main className="app-shell">
       <header className="app-header">
         <div>
-          <h1>Brew Slider</h1>
+          <h1>抽出メモ</h1>
           <p className="app-subtitle">一杯ずつ、一つだけ変える。</p>
         </div>
       </header>
