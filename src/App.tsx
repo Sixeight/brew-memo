@@ -49,6 +49,7 @@ export default function App() {
 
         <RecommendationPanel
           recommendation={recommendation}
+          taste={taste}
           onRecord={() => recordBrew(recommendation)}
         />
 

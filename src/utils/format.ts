@@ -100,11 +100,3 @@ export function formatRecordedAt(recordedAt: string) {
     minute: "2-digit",
   });
 }
-
-export function getUnchangedVariableLabels(
-  recommendation: Recommendation,
-): string[] {
-  return Object.entries(variableLabels)
-    .filter(([key]) => key !== recommendation.variable)
-    .map(([, label]) => label);
-}

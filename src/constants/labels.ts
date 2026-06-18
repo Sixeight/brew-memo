@@ -58,14 +58,3 @@ export const tasteLabels: Record<keyof TasteReport, string> = {
   muddy: "雑味がある",
   delicious: "美味しい",
 };
-
-export const trackedVariables: Recommendation["variable"][] = [
-  "waterTemperatureCelsius",
-  "grindSize",
-  "totalBrewSeconds",
-  "waterGrams",
-  "beanDoseGrams",
-  "bloomWaterGrams",
-  "bloomSeconds",
-  "pourCount",
-];
