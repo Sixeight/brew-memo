@@ -68,6 +68,7 @@ describe("App", () => {
             fastDrawdown: false,
             slowDrawdown: false,
             muddy: false,
+            delicious: false,
           },
           recommendation: {
             variable: "waterTemperatureCelsius",
@@ -108,6 +109,7 @@ describe("App", () => {
             fastDrawdown: false,
             slowDrawdown: false,
             muddy: false,
+            delicious: false,
           },
           recommendation: {
             variable: "waterGrams",
@@ -183,6 +185,7 @@ describe("App", () => {
             fastDrawdown: false,
             slowDrawdown: false,
             muddy: false,
+            delicious: false,
           },
           recommendation: {
             variable: "waterTemperatureCelsius",
@@ -223,6 +226,7 @@ describe("App", () => {
             fastDrawdown: false,
             slowDrawdown: false,
             muddy: false,
+            delicious: false,
           },
           recommendation: {
             variable: "waterGrams",
@@ -287,6 +291,7 @@ describe("App", () => {
             fastDrawdown: false,
             slowDrawdown: false,
             muddy: false,
+            delicious: false,
           },
           recommendation: {
             variable: "waterTemperatureCelsius",
