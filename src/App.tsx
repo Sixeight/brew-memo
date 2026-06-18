@@ -37,20 +37,22 @@ export default function App() {
       </header>
 
       <div className="workspace">
-        <RecipePanel
-          recipe={recipe}
-          onApplyRoastPreset={applyRoastPreset}
-          onUpdateGrinderModel={updateGrinderModel}
-          onUpdateRecipe={updateRecipe}
-        />
+        <div className="brew-flow">
+          <RecipePanel
+            recipe={recipe}
+            onApplyRoastPreset={applyRoastPreset}
+            onUpdateGrinderModel={updateGrinderModel}
+            onUpdateRecipe={updateRecipe}
+          />
 
-        <TastePanel taste={taste} onUpdateTaste={updateTaste} />
+          <TastePanel taste={taste} onUpdateTaste={updateTaste} />
 
-        <RecommendationPanel
-          recommendation={recommendation}
-          taste={taste}
-          onRecord={() => recordBrew(recommendation)}
-        />
+          <RecommendationPanel
+            recommendation={recommendation}
+            taste={taste}
+            onRecord={() => recordBrew(recommendation)}
+          />
+        </div>
 
         <HistoryPanel
           logs={logs}

@@ -30,7 +30,7 @@ button {
 }
 
 .app-shell {
-  width: min(1180px, calc(100vw - 32px));
+  width: min(720px, calc(100vw - 32px));
   margin: 0 auto;
   padding: 32px 0;
 }
@@ -80,10 +80,15 @@ button {
 }
 
 .workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+  display: flex;
+  flex-direction: column;
   gap: 18px;
-  align-items: start;
+}
+
+.brew-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .panel {
@@ -91,16 +96,6 @@ button {
   border-radius: 8px;
   background: #fffdf8;
   padding: 20px;
-}
-
-.recipe-panel,
-.recommendation-panel {
-  grid-column: 1;
-}
-
-.taste-panel,
-.history-panel {
-  grid-column: 2;
 }
 
 .section-heading {
@@ -517,17 +512,6 @@ input[type="range"] {
   .app-header {
     align-items: stretch;
     flex-direction: column;
-  }
-
-  .workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .recipe-panel,
-  .recommendation-panel,
-  .taste-panel,
-  .history-panel {
-    grid-column: auto;
   }
 
   .section-heading {
