@@ -23,6 +23,11 @@ export default function App() {
     importLogs,
   } = useBrewHistory();
 
+  function handleApplyBrewLog(log: Parameters<typeof applyBrewLog>[0]) {
+    applyBrewLog(log);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   const recommendation = useMemo(
     () => getRecommendation(recipe, taste),
     [recipe, taste],
@@ -58,7 +63,7 @@ export default function App() {
 
         <HistoryPanel
           logs={logs}
-          onApplyBrewLog={applyBrewLog}
+          onApplyBrewLog={handleApplyBrewLog}
           onClearHistory={clearHistory}
           onImportLogs={importLogs}
         />
