@@ -38,6 +38,10 @@ function normalizeLog(raw: BrewLog): BrewLog {
       ...raw.recipe,
       beanNote: raw.recipe.beanNote ?? "",
     },
+    taste: {
+      ...initialTaste,
+      ...raw.taste,
+    },
     recommendation: raw.recommendation ?? null,
     recordedAt: raw.recordedAt ?? new Date(0).toISOString(),
   };
