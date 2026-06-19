@@ -76,16 +76,9 @@ export function RecommendationPanel({
         </>
       ) : (
         <p className="empty-recommendation">
-          {taste.delicious ? (
-            <>
-              <span aria-hidden="true" className="emoji">
-                😋
-              </span>
-              美味しかった。この設定を記録して次回も使えます。
-            </>
-          ) : (
-            "問題がなければこの設定でOK。記録すると次回も同じ設定が使われます。"
-          )}
+          {taste.delicious
+            ? "美味しかった。この設定を記録して次回も使えます。"
+            : "問題がなければこの設定でOK。記録すると次回も同じ設定が使われます。"}
         </p>
       )}
     </section>
