@@ -51,6 +51,7 @@ export const initialTaste: TasteReport = {
   tooSour: false,
   tooBitter: false,
   tooAstringent: false,
+  tooHarsh: false,
   tooWeak: false,
   tooHeavy: false,
   notSweet: false,

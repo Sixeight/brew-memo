@@ -59,6 +59,7 @@ describe("App", () => {
             tooSour: false,
             tooBitter: true,
             tooAstringent: false,
+            tooHarsh: false,
             tooWeak: false,
             tooHeavy: false,
             notSweet: false,
@@ -100,6 +101,7 @@ describe("App", () => {
             tooSour: false,
             tooBitter: false,
             tooAstringent: false,
+            tooHarsh: false,
             tooWeak: true,
             tooHeavy: false,
             notSweet: false,
@@ -176,6 +178,7 @@ describe("App", () => {
             tooSour: false,
             tooBitter: true,
             tooAstringent: false,
+            tooHarsh: false,
             tooWeak: false,
             tooHeavy: false,
             notSweet: false,
@@ -217,6 +220,7 @@ describe("App", () => {
             tooSour: false,
             tooBitter: false,
             tooAstringent: false,
+            tooHarsh: false,
             tooWeak: true,
             tooHeavy: false,
             notSweet: false,
@@ -287,6 +291,7 @@ describe("App", () => {
             tooSour: false,
             tooBitter: true,
             tooAstringent: false,
+            tooHarsh: false,
             tooWeak: false,
             tooHeavy: false,
             notSweet: false,
@@ -423,12 +428,14 @@ describe("App", () => {
     expect(screen.getByText("1投あたり約42 g")).toBeTruthy();
   });
 
-  it("本抽出では注湯回数を左、総抽出時間を右に表示する", () => {
+  it("本抽出では注湯回数を左、抽出時間を右に表示する", () => {
     render(<App />);
 
     const brewGroup = screen.getByRole("group", { name: "本抽出" });
     const pourCount = within(brewGroup).getByLabelText("本抽出の注湯回数");
-    const totalBrewSeconds = within(brewGroup).getByLabelText("総抽出時間");
+    const totalBrewSeconds = within(brewGroup).getByLabelText(
+      "抽出時間（蒸らし含む）",
+    );
 
     expect(
       pourCount.compareDocumentPosition(totalBrewSeconds) &
@@ -436,11 +443,11 @@ describe("App", () => {
     ).toBeTruthy();
   });
 
-  it("総抽出時間を分と秒でも表示する", () => {
+  it("抽出時間を分と秒でも表示する", () => {
     render(<App />);
 
     const totalBrewSeconds = screen.getByLabelText(
-      "総抽出時間",
+      "抽出時間（蒸らし含む）",
     ) as HTMLInputElement;
 
     expect(screen.getByText("2分45秒")).toBeTruthy();

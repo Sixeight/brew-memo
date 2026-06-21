@@ -45,7 +45,7 @@ export function RecommendationPanel({
           type="button"
           onClick={onRecord}
         >
-          <EmojiText emoji="📝">記録して次へ</EmojiText>
+          記録して次へ
         </button>
       </div>
 

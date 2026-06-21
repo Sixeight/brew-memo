@@ -25,7 +25,7 @@ export const grindExamples: Record<GrindSize, string> = {
 export const variableLabels: Record<Recommendation["variable"], string> = {
   waterTemperatureCelsius: "湯温",
   grindSize: "挽き目",
-  totalBrewSeconds: "総抽出時間",
+  totalBrewSeconds: "抽出時間（蒸らし含む）",
   waterGrams: "湯量",
   beanDoseGrams: "豆量",
   bloomWaterGrams: "蒸らし湯量",
@@ -47,6 +47,7 @@ export const tasteLabels: Record<keyof TasteReport, string> = {
   tooSour: "酸っぱい",
   tooBitter: "苦い",
   tooAstringent: "渋い",
+  tooHarsh: "えぐみがある",
   tooWeak: "薄い",
   tooHeavy: "重い",
   notSweet: "甘さ不足",
