@@ -7,7 +7,7 @@ import {
   type Recipe,
   type Recommendation,
 } from "../recommendation";
-import { grindExamples, grindLabels, roastLabels } from "../constants/labels";
+import { grindExamples, grindLabels, roastLabels, variableLabels } from "../constants/labels";
 import { sectionEmojis } from "../constants/emojis";
 import { grindSizes, roastLevels } from "../constants/presets";
 import { formatBrewDuration, formatWaterPerPour } from "../utils/format";
@@ -219,7 +219,7 @@ export function RecipePanel({
           <NumberField
             helperText={formatBrewDuration(recipe.totalBrewSeconds)}
             highlighted={isHighlighted("totalBrewSeconds")}
-            label="総抽出時間"
+            label={variableLabels.totalBrewSeconds}
             max={recipeBounds.totalBrewSeconds.max}
             min={recipeBounds.totalBrewSeconds.min}
             step={5}

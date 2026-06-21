@@ -238,7 +238,7 @@ export function getRecommendation(
       min: recipeBounds.totalBrewSeconds.min,
       max: recipeBounds.totalBrewSeconds.max,
       unit: "秒",
-      reason: "後半の過抽出で苦味が出やすい。総抽出時間を短くして後半を抑える。",
+      reason: "後半の過抽出で苦味が出やすい。抽出時間を短くして後半を抑える。",
     });
   }
 
@@ -338,7 +338,7 @@ export function getRecommendation(
       min: recipeBounds.totalBrewSeconds.min,
       max: recipeBounds.totalBrewSeconds.max,
       unit: "秒",
-      reason: "甘さが足りないため、総抽出時間を伸ばして後半の抽出を進める。",
+      reason: "甘さが足りないため、抽出時間を伸ばして後半の抽出を進める。",
     });
   }
 
