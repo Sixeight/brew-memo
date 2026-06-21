@@ -83,7 +83,7 @@ export const recipeBounds = {
   },
   bloomSeconds: {
     min: 20,
-    max: 45,
+    max: 60,
   },
   totalBrewSeconds: {
     min: 135,
