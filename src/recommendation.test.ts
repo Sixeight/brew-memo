@@ -25,6 +25,7 @@ const balancedTaste: TasteReport = {
   tooSour: false,
   tooBitter: false,
   tooAstringent: false,
+  tooHarsh: false,
   tooWeak: false,
   tooHeavy: false,
   notSweet: false,
@@ -97,6 +98,34 @@ describe("getRecommendation", () => {
       variable: "grindSize",
       direction: "coarser",
       nextValue: "mediumCoarse",
+    });
+  });
+
+  it("えぐみがある時は蒸らし時間を伸ばす", () => {
+    const recommendation = getRecommendation(mediumRecipe, {
+      ...balancedTaste,
+      tooHarsh: true,
+    });
+
+    expect(recommendation).toMatchObject({
+      variable: "bloomSeconds",
+      direction: "increase",
+      nextValue: 35,
+      reason:
+        "えぐみは湿りムラで局所的な過抽出が混ざりやすい。蒸らし時間を伸ばして粉床を均一に飽和させる。",
+    });
+  });
+
+  it("渋みはえぐみより優先する", () => {
+    const recommendation = getRecommendation(mediumRecipe, {
+      ...balancedTaste,
+      tooHarsh: true,
+      tooAstringent: true,
+    });
+
+    expect(recommendation).toMatchObject({
+      variable: "grindSize",
+      direction: "coarser",
     });
   });
 

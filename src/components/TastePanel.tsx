@@ -54,6 +54,11 @@ export function TastePanel({
               onChange={(value) => onUpdateTaste("tooAstringent", value)}
             />
             <TasteField
+              label="えぐみがある"
+              checked={taste.tooHarsh}
+              onChange={(value) => onUpdateTaste("tooHarsh", value)}
+            />
+            <TasteField
               ariaLabel="甘さが足りない"
               label="甘さ不足"
               checked={taste.notSweet}

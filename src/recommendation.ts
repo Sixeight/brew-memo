@@ -33,6 +33,7 @@ export type TasteReport = {
   tooSour: boolean;
   tooBitter: boolean;
   tooAstringent: boolean;
+  tooHarsh: boolean;
   tooWeak: boolean;
   tooHeavy: boolean;
   notSweet: boolean;
@@ -165,6 +166,20 @@ export function getRecommendation(
       "coarser",
       "渋みは後半の取りすぎが原因になりやすい。挽き目を粗くして過抽出を抑える。",
     );
+  }
+
+  if (taste.tooHarsh) {
+    return makeNumberRecommendation({
+      variable: "bloomSeconds",
+      direction: "increase",
+      currentValue: recipe.bloomSeconds,
+      desiredValue: recipe.bloomSeconds + 5,
+      min: recipeBounds.bloomSeconds.min,
+      max: recipeBounds.bloomSeconds.max,
+      unit: "秒",
+      reason:
+        "えぐみは湿りムラで局所的な過抽出が混ざりやすい。蒸らし時間を伸ばして粉床を均一に飽和させる。",
+    });
   }
 
   if (taste.tooBitter && taste.tooHeavy) {

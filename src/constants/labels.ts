@@ -47,6 +47,7 @@ export const tasteLabels: Record<keyof TasteReport, string> = {
   tooSour: "酸っぱい",
   tooBitter: "苦い",
   tooAstringent: "渋い",
+  tooHarsh: "えぐみがある",
   tooWeak: "薄い",
   tooHeavy: "重い",
   notSweet: "甘さ不足",
